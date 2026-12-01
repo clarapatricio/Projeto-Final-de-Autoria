@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diário Literário</title>
+  <link rel="stylesheet" href="estilo.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="pagina">
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#inicio" class="logo">
+        <span class="logo-icone"><i data-lucide="book-open" class="icone-p"></i></span>
+        <span>Diário Literário</span>
+      </a>
+
+      <nav class="menu-desktop">
+        <a href="#inicio" class="link ativo">Início</a>
+        <a href="#minha-estante" class="link">Minha Estante</a>
+        <a href="#biblioteca" class="link">Biblioteca</a>
+      </nav>
+
+      <div class="topo-acoes">
+        <button type="button" onclick="alternarTema()" class="btn-icone" aria-label="Alternar Tema">
+          <i data-lucide="moon" id="icone-tema" class="icone-p"></i>
+        </button>
+        <button type="button" onclick="abrirModal('modal-conta')" class="btn-conta">
+          <i data-lucide="user" class="icone-pp"></i>
+          <span id="nome-perfil">Criar conta</span>
+        </button>
+        <button type="button" onclick="toggle('menu-mobile')" class="btn-icone btn-mobile">
+          <i data-lucide="menu" class="icone-m"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="menu-mobile" class="menu-mobile escondido">
+      <a href="#inicio" onclick="toggle('menu-mobile', false)">Início</a>
+      <a href="#minha-estante" onclick="toggle('menu-mobile', false)">Minha Estante</a>
+      <a href="#biblioteca" onclick="toggle('menu-mobile', false)">Biblioteca</a>
+    </div>
+  </header>
+
+  <main class="container principal">
+
+    <section id="inicio" class="secao entrada">
+      <div class="grade-hero">
+        <div class="hero-texto">
+          <div>
+            <h1 class="titulo-hero">Inspirado no <span class="destaque-italico">Romance do Cinema</span></h1>
+            <p class="subtitulo-hero">
+              Este espaço nasceu do nosso amor pelos livros e pelo clima acolhedor de <strong>Um Lugar Chamado Notting Hill</strong>.
+              Um cantinho para quem ama viajar pelas páginas de uma boa história. 
+              
+            </p>
+          </div>
+
+          <div class="painel">
+            <div class="linha-entre">
+              <div>
+                <p class="texto-negrito">Progresso na Minha Estante</p>
+                <p id="texto-progresso" class="texto-suave">Adicione livros para acompanhar</p>
+              </div>
+              <span id="badge-progresso" class="badge-azul">0 lidos</span>
+            </div>
+            <div class="trilha-progresso">
+              <div id="barra-progresso" class="barra-progresso"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco card-filme">
+          <img src="imagens/capa_filme.jpg" alt="Notting Hill" class="capa-filme flutuar" />
+          <div class="filme-info">
+            <h2 class="titulo-medio">Notting Hill</h2>
+            <span class="badge-claro">Filme • 1999 • Romance</span>
+            <p class="texto-pequeno">A charmosa livraria de William Thacker vira cenário de um romance inesquecível com Anna Scott.</p>
+            <button type="button" onclick="abrirDetalhes('filme')" class="btn btn-primario">Ver detalhes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grade-meio">
+        <div class="bloco">
+          <div class="linha-entre espaco-baixo">
+            <div>
+              <h3 class="titulo-bloco">Leitura do momento</h3>
+              <p class="texto-suave">Até 2 livros que você está lendo</p>
+            </div>
+            <button type="button" onclick="abrirLeitura(0)" class="btn btn-secundario">Editar</button>
+          </div>
+          <div id="lista-leituras" class="grade-leituras"></div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="titulo-bloco espaco-baixo">Sobre nós</h3>
+          <div class="grade-sobre">
+            <div>
+              <strong class="nome-autora">Maria Clara</strong>
+              <p class="texto-pequeno">Oiee, sou Maria Clara, tenho 16 anos e sou estudante do IFRN. 
+                Uma das coisas que eu gosto é ler, comecei a ler ano passado e acabei amando esse mundo literário, os meus genêros favoritos são romance e romantasia.
+                Além da leitura gosto muito de assitir séries, escutar música e algumas outras coisas que envovam meu dia a dia. 
+                Espero que gostem do site!</p>
+            </div>
+            <div class="coluna-dividida">
+              <strong class="nome-autora">Natasha Emanuela</strong>
+              <p class="texto-pequeno">Oii, me chamo Natasha e tenho 15 anos, sou estudante do IFRN. Estou no primeiro ano no curso de infoweb. 
+                Já gostava de ler antes, mas tive algumas ressacas literária e voltei a ler esse ano, meus gêneros favoritos é romance e suspense.
+                Aqui terá mais algumas indicações minhas sobre livros, espero que gostem do site!!.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="linha-entre espaco-baixo">
+          <div class="linha-centro">
+            <i data-lucide="bookmark" class="icone-p icone-dourado"></i>
+            <h3 class="titulo-bloco">Favoritados</h3>
+          </div>
+          <span id="total-favoritos" class="badge-azul">0 livros</span>
+        </div>
+        <div id="lista-favoritos" class="carrossel-favoritos"></div>
+      </div>
+    </section>
+
+
+    <section id="minha-estante" class="secao entrada">
+      <div class="linha-entre">
+        <h2 class="titulo-secao">Minha Estante</h2>
+        <button type="button" onclick="toggle('form-livro')" class="btn btn-primario">
+          <i data-lucide="plus" class="icone-p"></i>
+          <span>Adicionar Livro</span>
+        </button>
+      </div>
+
+      <form id="form-livro" onsubmit="criarLivro(event)" class="painel formulario escondido">
+        <div class="linha-entre">
+          <h4 class="texto-negrito">Cadastrar novo livro</h4>
+          <button type="button" onclick="toggle('form-livro', false)" class="btn-fechar"><i data-lucide="x" class="icone-p"></i></button>
+        </div>
+        <div class="grade-inputs">
+          <input type="text" id="novo-titulo" required placeholder="Nome do livro *" class="campo" />
+          <input type="text" id="novo-autor" placeholder="Autor(a)" class="campo" />
+          <input type="url" id="novo-capa" placeholder="Link da capa (opcional)" class="campo" />
+          <select id="novo-status" class="campo">
+            <option value="want">Quero Ler</option>
+            <option value="read">Já Li</option>
+            <option value="library">Apenas na Biblioteca</option>
+          </select>
+        </div>
+        <textarea id="novo-desc" rows="2" placeholder="Descrição..." class="campo"></textarea>
+        <div class="alinhar-direita">
+          <button type="submit" class="btn btn-primario">Salvar</button>
+        </div>
+      </form>
+
+      <div class="painel painel-grande">
+        <div class="linha-entre espaco-baixo">
+          <h3 class="titulo-bloco">Da minha Estante</h3>
+          <span id="total-estante" class="badge-claro">0 livros</span>
+        </div>
+        <div id="grid-estante" class="grade-cards"></div>
+      </div>
+    </section>
+
+<section id="biblioteca" class="secao entrada">
+  <div class="painel painel-grande">
+    <div class="linha-entre espaco-baixo">
+      <div>
+        <h2 class="titulo-secao">Biblioteca</h2>
+        <p class="texto-suave">Curadoria das criadoras — clique para avaliar ou adicionar à sua estante.</p>
+      </div>
+      <span id="total-biblioteca" class="badge-claro">0 livros</span>
+    </div>
+    <div id="grid-biblioteca" class="grade-cards"></div>
+  </div>
+</section>
+
+</main>
+
+  <footer class="rodape">
+    <p class="rodape-titulo">Diário Literário</p>
+    <p class="rodape-subtitulo">Feito com carinho para guardar suas histórias favoritas.</p>
+  </footer>
+
+  <div id="modal-conta" class="fundo escondido">
+    <div class="modal-box modal-pequeno entrada">
+      <div class="modal-topo">
+        <h3 class="modal-titulo">Cartão do Leitor</h3>
+        <button type="button" onclick="fecharModal('modal-conta')" class="btn-fechar-branco"><i data-lucide="x" class="icone-p"></i></button>
+      </div>
+      <form onsubmit="salvarConta(event)" class="modal-corpo">
+        <input type="text" id="conta-nome" required placeholder="Seu Nome *" class="campo campo-redondo" />
+        <input type="email" id="conta-email" required placeholder="Seu E-mail *" class="campo campo-redondo" />
+        <button type="submit" class="btn btn-primario largura-total">Salvar perfil</button>
+        <div id="area-sair" class="area-sair escondido">
+          <span>Logado como <strong id="usuario-logado"></strong></span>
+          <button type="button" onclick="sairConta()" class="texto-vermelho">Sair</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-detalhes" class="fundo escondido">
+    <div class="modal-box modal-grande entrada">
+      <div class="modal-topo">
+        <span id="det-topo" class="texto-negrito">Detalhes</span>
+        <div class="linha-centro">
+          <button type="button" id="det-btn" class="btn btn-secundario">Salvar</button>
+          <button type="button" onclick="fecharModal('modal-detalhes')" class="btn-fechar-branco"><i data-lucide="x" class="icone-p"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-corpo modal-rolagem">
+        <div class="bloco det-cabecalho">
+          <img id="det-capa" src="" alt="Capa" class="det-capa" />
+          <div class="det-info">
+            <span id="det-genero" class="badge-claro"></span>
+            <h2 id="det-titulo" class="titulo-medio"></h2>
+            <p id="det-autor" class="texto-suave"></p>
+            <div class="det-nota">
+              <i data-lucide="star" class="icone-p icone-preenchido"></i>
+              <span id="det-nota">5.0/5.0</span>
+            </div>
+            <div>
+              <p class="rotulo-mini">SUA AVALIAÇÃO:</p>
+              <div id="det-estrelas" class="linha-estrelas"></div>
+            </div>
+            <div id="det-controles" class="det-controles"></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="titulo-bloco espaco-baixo">Sinopse / Resenha</h3>
+          <p id="det-desc" class="texto-pequeno"></p>
+        </div>
+
+        <div class="comentarios-box">
+          <h3 class="titulo-bloco">Comentários</h3>
+          <form onsubmit="enviarComentario(event)" class="form-comentario">
+            <input type="text" id="input-comentario" placeholder="Escreva sua opinião..." class="campo campo-redondo" />
+            <button type="submit" class="btn btn-primario">Publicar</button>
+          </form>
+          <div id="lista-comentarios" class="lista-comentarios"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-leitura" class="fundo escondido">
+    <div class="modal-box modal-medio entrada">
+      <div class="modal-topo">
+        <h3 class="modal-titulo">Leitura do Momento</h3>
+        <button type="button" onclick="fecharModal('modal-leitura')" class="btn-fechar-branco"><i data-lucide="x" class="icone-p"></i></button>
+      </div>
+      <div class="modal-corpo">
+        <div class="abas-slot">
+          <button type="button" id="slot-0" onclick="selecionarSlot(0)" class="btn btn-primario largura-total">Livro 1</button>
+          <button type="button" id="slot-1" onclick="selecionarSlot(1)" class="btn btn-secundario largura-total">Livro 2</button>
+        </div>
+        <div id="opcoes-leitura" class="lista-opcoes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="avisos" class="avisos"></div>
+  <script src="script.js"></script>
+</body>
+</html>
