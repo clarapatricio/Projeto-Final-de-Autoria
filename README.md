@@ -25,7 +25,7 @@ Tecnologias:
 Acesso: 
     Links:
     Link do layout no Figma: https://www.figma.com/design/S4cb7NNk1WYMy21glqIKNO/Layout-do-Projeto---Natasha-Emanuela-e-Maria-Clara?node-id=0-1&t=6NLAiWHdGGptamus-1
-    Link do site: 
+    Link do site: https://clarapatricio.github.io/Projeto-Final-de-Autoria/
 
     Como usar:
     O site foi criado no intuito do usuário poder usar mais de uma vez, para isso o leitor (usuário do site) pode realizar seu cadastro, necessitando somente do nome e e-mail para cadastro, após isso descendo maia abaixo temos a Biblioteca, seção que possui os cards dos livros com a sinopse da obra, caso o usuário apresente interesse no livro ele(a) pode salvar o livro na estante, abrindo o modal ou marcando as opções "Quero ler" ou "Já li". Para o acompanhamento da leitura o leitor pode escolher até dois livros para salvar no início da página na seção Leitura do Momento, e para organização além de salvar na estante ele(a) pode salvar nos Favoritados, que são os livros favortios do leitor, na avaliação dos livros ele pode publicar um comentário ou dar até cinco estrelas para a obra.
