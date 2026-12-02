@@ -24,7 +24,7 @@ Tecnologias:
     As imagens das capas dos livros e do filme, foram obtidos em fontes externas, e o trailer fo filme também possui sua fonte original.
 Acesso: 
     Links:
-    Link do layout no Figma: https://www.figma.com/design/S4cb7NNk1WYMy21glqIKNO/Layout-do-Projeto---Natasha-Emanuela-e-Maria-Clara?node-id=0-1&t=62oiaGTNb3l7LDiT-1
+    Link do layout no Figma: https://www.figma.com/design/S4cb7NNk1WYMy21glqIKNO/Layout-do-Projeto---Natasha-Emanuela-e-Maria-Clara?node-id=0-1&t=6NLAiWHdGGptamus-1
     Link do site: 
 
     Como usar:
